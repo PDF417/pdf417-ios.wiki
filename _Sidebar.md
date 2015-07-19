@@ -1,4 +1,6 @@
 - [Getting Started with PDF417.mobi SDK](https://github.com/PDF417/pdf417-ios/wiki/Getting-started-guide)
 - [Obtaining scanning results](https://github.com/PDF417/pdf417-ios/wiki/Obtaining-scanning-results)
     - [Using PDF417 Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-PDF417-Recognizer)
-    - [Using USDL Recognizer]()
+    - [Using USDL Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-USDL-Recognizer)
+    - [Using BarDecoder Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-BarDecoder-Recognizer)
+    - [Using ZXing Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-ZXing-Recognizer)
