@@ -8,17 +8,17 @@ With this you can solve various use cases like:
 - scanning barcodes on images in e-mail
 - etc.
 
-This guide will be essentially the same as in the ["Getting started" guide](../Getting%20started.md). And it closely follows NoCamera-sample app in the SDK repository. 
+This guide will be essentially the same as in the ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started-guide). It also closely follows NoCamera-sample app in the SDK repository. 
 
 NoCamera-sample demo app here will present UIImagePickerController for taking full resolution photos, and then process it with MicroBlink SDK to get scanning results using Direct processing API.
 
 ### 1. Initial integration steps
 
-The same as in ["Getting started" guide](../Getting%20started.md).
+The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started-guide).
 
 ### 2. Referencing header file
 
-The same as in ["Getting started" guide](../Getting%20started.md).
+The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started-guide).
 
 ### 3. Initializing the scanning library
 	
@@ -108,7 +108,7 @@ To initialize the scanning library, first decide where in your app you want to a
 
 ### 4. Registering for scanning events
 
-The same as in ["Getting started" guide](../Getting%20started.md).
+The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started-guide).
 
 ### 5. Terminating the library
 

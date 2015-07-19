@@ -18,14 +18,14 @@ git clone git@github.com:PDF417/pdf417-ios.git
 
 - In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead "Create folder references" options.
 
-![Adding MicroBlink.embeddedframework to your project](Images/01%20-%20Add%20Framework.jpg)
+![Adding MicroBlink.embeddedframework to your project](http://github.com/pdf417/pdf417-ios/wiki/Images/01%20-%20Add%20Framework.jpg)
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
 	- libc++.dylib
 	- libiconv.dylib
 
-![Adding Apple frameworks to your project](Images/02%20-%20Add%20Libraries.jpg)
+![Adding Apple frameworks to your project](http://github.com/pdf417/pdf417-ios/wiki/Images/02%20-%20Add%20Libraries.jpg)
 	
 ### 2. Referencing header file
 	
@@ -183,16 +183,16 @@ With this performed, you've successfully integrated the scanning functionality i
 
 For next steps, you will either want to:
 
-1. Know more about [obtaining scanning results](Obtaining%20scanning%20results.md) in general.
+1. Know more about [obtaining scanning results](https://github.com/PDF417/pdf417-ios/wiki/Obtaining-scanning-results) in general.
 
 2. Jump directly to using different recognizers:
-    - [Using PDF417 recognizer](Guides/Using%20PDF417%20recognizer.md)
-    - [Using BarDecoder recognizer](Guides/Using%20BarDecoder%20recognizer.md) for Code 39 and Code 128 1D barcodes
-    - [Using USDL recognizer](Guides/Using%20USDL%20recognizer.md) for scanning and parsing US Driver Licenses
-    - [Using ZXing recognizer](Guides/Using%20ZXing%20recognizer.md) for all other 1D and 2D barcode types
+    - [Using PDF417 recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-PDF417-recognizer)
+    - [Using USDL recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
+    - [Using BarDecoder recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
+    - [Using ZXing recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
 
-3. Know more about [customizing Camera UI](Guides/Customizing%20Camera%20UI.md).
+3. Know more about [customizing Camera UI](https://github.com/PDF417/pdf417-ios/wiki/Customizing-Camera-UI).
 
-4. Learn about [Direct Processing API](Guides/Direct%20processing%20API.md) which you can use to process UIImage objects directly, without using camera management in the SDK.
+4. Learn about [Direct Processing API](https://github.com/PDF417/pdf417-ios/wiki/Direct-processing-API) which you can use to process UIImage objects directly, without using camera management in the SDK.
 
 For additional help, contact us directly at [help.microblink.com](http://help.microblink.com).

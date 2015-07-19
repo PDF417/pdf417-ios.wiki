@@ -1,5 +1,3 @@
-# Customizing Camera UI
-
 This documents describes how to implement Custom UI for scanning screen.
 
 Note: PhotoPay comes with default camera UI which is specifically implemented and tweaked for the best user experience, as well as for best scanning results. Think carefully before deciding to implement Custom UI, consult this documentation to get the idea which features are supported, and contact PhotoPay team for any questions.
