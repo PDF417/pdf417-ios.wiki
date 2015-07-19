@@ -195,4 +195,4 @@ For next steps, you will either want to:
 
 4. Learn about [Direct Processing API](Guides/Direct%20processing%20API.md) which you can use to process UIImage objects directly, without using camera management in the SDK.
 
-For additional help, contact us directly at [help.microblink.com](help.microblink.com).
+For additional help, contact us directly at [help.microblink.com](http://help.microblink.com).
