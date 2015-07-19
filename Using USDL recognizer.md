@@ -1,5 +1,3 @@
-# Using USDL Recognizer
-
 > USDL recognizer is responsible for scanning, decoding and parsing of PDF417 bardoces on the back sides of US and Canadian drivers licenses (in the following text - USDLs)
 
 If you completed [Obtaining scanning results](../Obtaining%20scanning%20results.md) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.

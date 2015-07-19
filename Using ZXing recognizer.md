@@ -1,5 +1,3 @@
-# Using ZXing Recognizer
-
 > ZXing recognizer is responsible for scanning all existing barcode formats except PDF417. PDF417 is scanned with PDF417 recognizer. Code 39 and Code 128 barcodes are scanned with BarDecoder Recognizer. For all other types, use ZXing.
 
 Supported barcode types in ZXingRecognizer:

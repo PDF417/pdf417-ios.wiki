@@ -1,5 +1,3 @@
-# Using BarDecoder Recognizer
-
 > BarDecoder recognizer is responsible for scanning Code 39 and Code 128 1D barcodes. Alternatively, scanning the same barcodes can be performed with ZXingRecognizer, but in general, for these barcode types, BarDecoder is faster and more robust.
 
 If you completed [Obtaining scanning results](../Obtaining%20scanning%20results.md) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.

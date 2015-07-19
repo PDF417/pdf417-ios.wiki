@@ -1,5 +1,3 @@
-## Direct processing API
-
 This guide will in short present you how to process UIImage objects with MicroBlink SDK, without starting the camera video capture. 
 
 With this you can solve various use cases like:
