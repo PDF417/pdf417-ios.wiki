@@ -1,6 +1,6 @@
 This wiki contains additional development information and links to projects and sites using Pdf417.mobi SDK
 
-1. Read the ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started-guide).
+1. Read the ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started).
 
 2. Know more about [obtaining scanning results](https://github.com/PDF417/pdf417-ios/wiki/Obtaining-scanning-results) in general.
 
@@ -14,4 +14,4 @@ This wiki contains additional development information and links to projects and 
 
 5. Learn about [Direct Processing API](https://github.com/PDF417/pdf417-ios/wiki/Direct-processing-API) which you can use to process UIImage objects directly, without using camera management in the SDK.
 
-For additional help, contact us directly at [help.microblink.com](help.microblink.com).
+For additional help, contact us directly at [help.microblink.com](http://help.microblink.com).

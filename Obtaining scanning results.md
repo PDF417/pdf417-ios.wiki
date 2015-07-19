@@ -1,5 +1,3 @@
-# Obtaining scanning results
-
 In this guide you will find out how to tell the scanning library **what** you want to scan, and how to collect subsequent **scanning results**. This guide assumes you completed ["Getting started" guide](Getting%20started.md).
 
 While performing the initial integration in ["Getting started" guide](Getting%20started.md), you completed three important steps: 
