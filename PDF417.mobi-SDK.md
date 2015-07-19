@@ -1,0 +1,5 @@
+- Getting started
+- Obtaining scanning results
+- Recognizers
+    - Using PDF417 Recognizer
+    - Using USDL Recognizer
