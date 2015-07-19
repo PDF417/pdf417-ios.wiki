@@ -2,9 +2,9 @@
 
 - This version uses a new license key format. If you had a license key generated prior to v4.0.0 contact us so we can regenerate the license key for you.
 
-- Framework was renamed to MicroBlink.embeddedframework. Remove the existing .embeddedframwork package from your project, and drag&drop MicroBlink.embeddedframework in the project explored of your Xcode project.
+- Framework was renamed to **MicroBlink.embeddedframework**. Remove the existing .embeddedframework package from your project, and drag&drop **MicroBlink.embeddedframework** in the project explored of your Xcode project.
 
-- If necessary, after the update, modify your framework search path so that it points to the  MicroBlink.embeddedframework folder.
+- If necessary, after the update, modify your framework search path so that it points to the **MicroBlink.embeddedframework** folder.
 
 - Main header of the framework was renamed to `<MicroBlink/Microblink.h>`. Change all references to previous header with the new one.
 
@@ -29,6 +29,7 @@
     - For easier integration new classes have new getters `stringUsingGuessedEncoding` which guesses the encoding string inside barcode data. Use this if you know data is textual, but you don't know the exact encoding of the string. 
     	
 - `PPScanningViewController`'s methods `resumeScanning` and `resumeScanningWithoutStateReset` merged into one `resumeScanningAndResetState:`. 
+
         - All calls to `resumeScanning` replace with `resumeScanningAndResetState:YES`.
         - All calls to `resumeScanningWithoutStateReset` replace with `resumeScanningAndResetState:NO`
 
