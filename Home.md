@@ -30,6 +30,8 @@ In your next steps:
 
 6. Dive into the [comprehensive documentation](http://pdf417.github.io/pdf417-ios/) of all APIs available in PDF417.mobi SDK
 
+7. If you're upgrading from older SDK versions, check out the [Transition guide](https://github.com/PDF417/pdf417-ios/wiki/Transition-guide)
+
 7. [Generate](https://microblink.com/login?url=/customer/generatedemolicence) a **free demo license key** to start using the SDK in your app (registration required)
 
 For additional help, contact us directly at [help.microblink.com](http://help.microblink.com).
