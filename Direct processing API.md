@@ -16,7 +16,7 @@ The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wi
 
 ### 2. Referencing header file
 
-The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started-guide).
+The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started).
 
 ### 3. Initializing the scanning library
 	

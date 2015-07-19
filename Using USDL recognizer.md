@@ -1,10 +1,10 @@
 > USDL recognizer is responsible for scanning, decoding and parsing of PDF417 bardoces on the back sides of US and Canadian drivers licenses (in the following text - USDLs)
 
-If you completed [Obtaining scanning results](../Obtaining%20scanning%20results.md) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
+If you completed [Obtaining scanning results](https://github.com/PDF417/pdf417-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
 Here we explain how to use USDL recognizer, it's settings class `PPUsdlRecognizerSettings`, and result class `PPUsdlRecognizerResult` to obtain Driver's license information from the scanning results.
 
-Back to ["Getting started" guide](../Getting%20started.md).
+Back to ["Getting started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started).
 
 ### Initializing the scanning of US driver's licenses
 
@@ -71,4 +71,4 @@ The value for a given key can be obtained the following way:
 NSString *value = [usdlResult getField:key]
 ```
 	
-The [USDL Keys](USDL%20Keys.md) document lists all fields that can be obtained from the `PPUsdlRecognizerResult` object. If pdf417 USDL library didn't recognize a fields value for given key, you will receive `nil` value.
+The [USDL Keys](https://github.com/PDF417/pdf417-ios/wiki/USDL-Keys) document lists all fields that can be obtained from the `PPUsdlRecognizerResult` object. If pdf417 USDL library didn't recognize a fields value for given key, you will receive `nil` value.

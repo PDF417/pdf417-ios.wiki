@@ -1,8 +1,8 @@
-If you completed [Obtaining scanning results](../Obtaining%20scanning%20results.md) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
+If you completed [Obtaining scanning results](https://github.com/PDF417/pdf417-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
 To use PDF417 Recognizer, you need to use `PPPdf417RecognizerSettings` object for initialization, and `PPPdf417RecognizerResult` for collecting results.
 
-Back to ["Getting started" guide](../Getting%20started.md).
+Back to ["Getting started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started).
 
 ### Initializing the scanning of PDF417 barcodes
 
