@@ -8,6 +8,31 @@ The source code of the sample app can be used as the reference during the integr
 
 ### 1. Initial integration steps
 
+#### Using CocoaPods
+
+- Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file.
+
+- Copy and paste the following lines into the TextEdit window:  
+
+```ruby
+platform :ios, '6.0'
+pod 'PPPdf417', '~> 4.0'
+```
+
+- Install the dependencies in your project:
+
+```shell 
+$ pod install
+``` 
+
+- From now on, be sure to always open the generated Xcode workspace (`.xcworkspace`) instead of the project file when building your project:
+
+```shell 
+open <YourProjectName>.xcworkspace
+```
+    
+#### Integration without CocoaPods
+
 - [Download](https://github.com/pdf417/pdf417-ios/archive/master.zip) Pdf417.mobi SDK to your filesystem, or clone this git repository. Do that by running:
 
 ```shell
