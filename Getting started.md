@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '6.0'
-pod 'PPpdf417', '~> 4.0'
+pod 'PPpdf417', '~> 4.0.0'
 ```
 
 - Install the dependencies in your project:
