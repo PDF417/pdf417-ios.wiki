@@ -20,24 +20,24 @@ The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wi
 
 ### 3. Initializing the scanning library
 	
-To initialize the scanning library, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
+To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
-```objective-c
-- (IBAction)takePhoto:(id)sender {
-    NSLog(@"Take photo!");
+/**
+ * Method allocates and initializes the Scanning coordinator object.
+ * Coordinator is initialized with settings for scanning
+ *
+ *  @param error Error object, if scanning isn't supported
+ *
+ *  @return initialized coordinator
+ */
+- (PPCoordinator *)coordinatorWithError:(NSError**)error {
 
-    // Check if scanning is supported
-    NSError *error;
-    if ([PPCoordinator isScanningUnsupported:&error]) {
-        NSString *messageString = [error localizedDescription];
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Warning"
-                                                        message:messageString
-                                                       delegate:nil
-                                              cancelButtonTitle:@"OK"
-                                              otherButtonTitles:nil, nil];
-        [alert show];
-        return;
+    /** 0. Check if scanning is supported */
+
+    if ([PPCoordinator isScanningUnsupported:error]) {
+        return nil;
     }
+
 
     /** 1. Initialize the Scanning settings */
 
@@ -46,22 +46,55 @@ To initialize the scanning library, first decide where in your app you want to a
 
 
     /** 2. Setup the license key */
-    settings.licenseSettings.licenseKey = @"License key";
+
+    // Visit www.microblink.com to get the license key for your app
+    settings.licenseSettings.licenseKey = @"NSYEKDI3-WTPO2BJA-TKEP25HH-HPOL5FBE-LKKWD3IF-MCIAMBQG-AYDAMBQG-AYDFOVDJ";
 
 
-    /** 3. Set up what is being scanned. See detailed guides for specific use cases. */
+    /**
+     * 3. Set up what is being scanned. See detailed guides for specific use cases.
+     * Here's an example for initializing PDF417 scanning
+     */
+
+    // To specify we want to perform PDF417 recognition, initialize the PDF417 recognizer settings
+    PPPdf417RecognizerSettings *pdf417RecognizerSettings = [[PPPdf417RecognizerSettings alloc] init];
+
+    // Add PDF417 Recognizer setting to a list of used recognizer settings
+    [settings.scanSettings addRecognizerSettings:pdf417RecognizerSettings];
+
+    // To specify we want to perform recognition of other barcode formats, initialize the ZXing recognizer settings
+    PPZXingRecognizerSettings *zxingRecognizerSettings = [[PPZXingRecognizerSettings alloc] init];
+    zxingRecognizerSettings.scanQR = YES; // we use just QR code
+
+    // Add ZXingRecognizer setting to a list of used recognizer settings
+    [settings.scanSettings addRecognizerSettings:zxingRecognizerSettings];
+
+    /** 4. Initialize the Scanning Coordinator object */
+
+    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
     
-    // We're leaving this empty in this guide so you can use RecognizerSettings which you need.
-    // [settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
+    return coordinator;
+}
 
-    // get coordinator
-    self.coordinator = [[PPCoordinator alloc] initWithSettings:settings];
-    
-    // Most important method. Uninitialized recognizers won't scan anything. 
-    // Also, it's important to terminate recognizers once the scanning is complete to free the resources.
-    [self.coordinator initializeRecognizers];
+- (IBAction)takePhoto:(id)sender {
+    NSLog(@"Take photo!");
 
-    // Initialize UI for taking photos
+    /** Instantiate the scanning coordinator */
+    NSError *error;
+    self.coordinator = [self coordinatorWithError:&error];
+
+    /** If scanning isn't supported, present an error */
+    if (self.coordinator == nil) {
+        NSString *messageString = [error localizedDescription];
+        [[[UIAlertView alloc] initWithTitle:@"Warning"
+                                    message:messageString
+                                   delegate:nil
+                          cancelButtonTitle:@"OK"
+                          otherButtonTitles:nil, nil] show];
+
+        return;
+    }
+
     UIImagePickerController *cameraUI = [[UIImagePickerController alloc] init];
 
     // Use rear camera
@@ -82,6 +115,9 @@ To initialize the scanning library, first decide where in your app you want to a
     cameraUI.delegate = self;
 
     // Show view
+    // in iOS7 (as of DP6) this shows a bugged status bar (see https://devforums.apple.com/message/861462#861462)
+    // TODO: iOS 6 should be tested
+    // iOS5 works OK, just like Facebook app
     [self presentViewController:cameraUI animated:YES completion:nil];
 }
 
@@ -94,7 +130,7 @@ To initialize the scanning library, first decide where in your app you want to a
     if (CFStringCompare((CFStringRef) mediaType, kUTTypeImage, 0) == kCFCompareEqualTo) {
         UIImage *originalImage = (UIImage *)[info objectForKey: UIImagePickerControllerOriginalImage];
 
-        // the actual processing method
+        // call process image
         [self.coordinator processImage:originalImage
                         scanningRegion:CGRectMake(0.0, 0.0, 1.0, 1.0)
                               delegate:self];
@@ -108,25 +144,13 @@ To initialize the scanning library, first decide where in your app you want to a
 
 The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started).
 
-### 5. Terminating the library
-
-When your scanning is complete, don't forget to call 
-
-```objective-c
-[self.coordinator terminateRecognizers];
-```
-
 
 ### Conclusion
 
 Now you've seen how to implement the Direct processing API.
 
-In essence, this API consists of:
+In essence, this API consists of two steps:
 
 1) Initialization of the scanner. 
 
-2) Call of `[self.coordinator initializeRecognizers]`
-
-3) Call of `processImage:scanningRegion:delegate` method for each `UIImage` you have.
-
-4) Call of `[self.coordinator terminateRecognizers]` when all the processing is finished.
+2) Call of `processImage:scanningRegion:delegate` method for each `UIImage` you have.

@@ -1,12 +1,4 @@
-PDF417.mobi SDK is a delightful component for quick and easy scanning of PDF417 and many other types of 1D and 2D barcodes. The SDK offers:
-
-- world leading technology for scanning **PDF417 barcodes**
-- fast, accurate and robust scanning for all other barcode formats
-- integrated camera management
-- layered API, allowing everything from simple integration to complex UX customizations.
-- lightweight and no internet connection required
-- enteprise-level security standards
-- data parsing from **US Drivers licenses**
+PDF417.mobi SDK is a delightful component for quick and easy scanning of PDF417 and many other types of 1D and 2D barcodes. 
 
 PDF417.mobi is part of family of SDKs developed by [MicroBlink](http://www.microblink.com) for optical text recognition, barcode scanning, ID document scanning and many others. 
 
