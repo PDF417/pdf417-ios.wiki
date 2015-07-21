@@ -2,7 +2,7 @@
 
 This Quick Start guide will get you up and performing scanning as quickly as possible. All steps described in this guide are required for the integration.
 
-This guide sets up basic PDF417 and QR code scanning functionality, and closely follows the pdf417-sample app. We highly recommend you try to run our the sample app. The sample app should compile and run on your device, and in the iOS Simulator. 
+This guide sets up basic PDF417 and QR code scanning functionality, and closely follows the pdf417-sample app. We highly recommend you try to run the sample app. The sample app should compile and run on your device, and in the iOS Simulator. 
 
 The source code of the sample app can be used as the reference during the integration.
 

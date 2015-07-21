@@ -34,7 +34,7 @@ First we initialized `PPPdf417RecognizerSettings` and `PPZXingRecognizerSettings
 
 Then we customized the `PPZXingRecognizerSettings` and specified that QR code scanning should be used in the recognizer. This is specific to `PPZXingRecognizerSettings` object, and different `PPRecognizerSettings` have different customization options.
 
-At last, we added both settings to `PPSettings scanSettings` array.  Existence of `PPPdf417RecognizerSettings` in `PPSettings scanSettings` will tell the scanning library it should use `PPPdf417Recognizer` object in the scanning phase. Similarly, existence of `PPZXingRecognizerSettings` in `PPSettings scanSettings` tells the librari to use `PPZXingRecognizer` object in the scanning phase.
+At last, we added both settings to `PPSettings scanSettings` array.  Existence of `PPPdf417RecognizerSettings` in `PPSettings scanSettings` will tell the scanning library it should use `PPPdf417Recognizer` object in the scanning phase. Similarly, existence of `PPZXingRecognizerSettings` in `PPSettings scanSettings` tells the library to use `PPZXingRecognizer` object in the scanning phase.
 
 > For each type of object you want to scan on camera images (e.g. PDF417 barcode, US Drivers license, etc..), you need to instantiate the appropriate `PPRecognizerSettings` object. After initialization and setup, you should add `PPRecognizerSettings` to `PPSettings scanSettings`.
 
