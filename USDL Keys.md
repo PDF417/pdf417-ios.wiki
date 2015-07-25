@@ -35,6 +35,16 @@ Standard for US Driver's Licenses defines 9 different barcode standards (AAMVA v
  	- Mandatory on all barcode versions, including compact encoding.
  - `kPPCustomerFirstName` (string value `"kPPCustomerFirstName"`) - First name of the cardholder. 
  	- Mandatory on all barcode versions, including compact encoding.
+ - `kPPCustomerFullName` (string value `"kPPCustomerFullName"`) - Full name of the individual holding the Driver License or ID as defined in
+ ANSI D20 Data Dictionary. (Lastname,Firstname,MI,suffix if any). This field contains four portions, separated with the "," delimiter: 
+ 	- Last Name (required)
+ 	- , (required)
+ 	- First Name (required)
+ 	- , (required if other name portions follow, otherwise optional)
+ 	- Middle Name(s) (optional)
+ 	- , (required if other name portions follow, otherwise optional)
+ 	- Suffix Code (optional)
+ 	- , (optional)
  - `kPPDateOfBirth` (string value `"kPPDateOfBirth"`) - Date on which the cardholder was born. (MMDDCCYY format). 
  	- Mandatory on all barcode versions, including compact encoding.
  - `kPPSex` (string value `"kPPSex"`) - Gender of the cardholder. 
@@ -192,7 +202,7 @@ Standard for US Driver's Licenses defines 9 different barcode standards (AAMVA v
 - `kPPCustomerMiddleName` (string value `"kPPCustomerMiddleName"`) - Middle name(s) of the cardholder. In the case of multiple middle names they
  shall be separated by a comma ",".-
  	- Mandatory on AAMVA version 04, 05, 06, 07, 08, optional on 01. On other standards middle 
- name is included into value of kPPFirstName.
+ name is included into value of kPPCustomeraFirstName.
 - `kPPHeightIn` (string value `"kPPHeightIn"`) - Height of cardholder. (FT/IN)
  	- FEET (1st char); Inches (2nd and 3rd char). Example: 509 = 5 ft., 9 in.
  	- Optional on 01.
@@ -200,16 +210,6 @@ Standard for US Driver's Licenses defines 9 different barcode standards (AAMVA v
 - `kPPHeightCm` (string value `"kPPHeightCm"`) - Height of cardholder in centimeters. 
 	- Optional on 01.
 	- See also kPPHeight, kPPHeightIn
-- `kPPCustomerFullName` (string value `"kPPCustomerFullName"`) - Full name of the individual holding the Driver License or ID as defined in
- ANSI D20 Data Dictionary. (Lastname,Firstname,MI,suffix if any). This field contains four portions, separated with the "," delimiter: 
- 	- Last Name (required)
- 	- , (required)
- 	- First Name (required)
- 	- , (required if other name portions follow, otherwise optional)
- 	- Middle Name(s) (optional)
- 	- , (required if other name portions follow, otherwise optional)
- 	- Suffix Code (optional)
- 	- , (optional)
 - `kPPFullAddress` (string value `"kPPFullAddress"`) - Cardholder address.
 	- Mandatory on compact encoding.
 - `kPPFamilyNameTruncation` (string value `"kPPFamilyNameTruncation"`) - A code that indicates whether a field has been truncated (T), has not been

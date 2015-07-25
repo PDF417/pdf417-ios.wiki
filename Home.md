@@ -20,7 +20,7 @@ In your next steps:
 
 5. Learn about [Direct Processing API](https://github.com/PDF417/pdf417-ios/wiki/Direct-processing-API) which you can use to process UIImage objects directly, without using camera management in the SDK.
 
-6. Dive into the [comprehensive documentation](http://pdf417.github.io/pdf417-ios/) of all APIs available in PDF417.mobi SDK
+6. Dive into the [comprehensive documentation](http://cocoadocs.org/docsets/PPpdf417/) of all APIs available in PDF417.mobi SDK
 
 7. If you're upgrading from older SDK versions, check out the [Transition guide](https://github.com/PDF417/pdf417-ios/wiki/Transition-guide)
 
