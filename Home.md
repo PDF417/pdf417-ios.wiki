@@ -24,6 +24,6 @@ In your next steps:
 
 7. If you're upgrading from older SDK versions, check out the [Transition guide](https://github.com/PDF417/pdf417-ios/wiki/Transition-guide)
 
-7. [Generate](https://microblink.com/login?url=/customer/generatedemolicence) a **free demo license key** to start using the SDK in your app (registration required)
+8. [Generate](https://microblink.com/login?url=/customer/generatedemolicence) a **free demo license key** to start using the SDK in your app (registration required)
 
 For additional help, contact us directly at [help.microblink.com](http://help.microblink.com).

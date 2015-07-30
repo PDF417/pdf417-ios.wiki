@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '6.0'
-pod 'PPpdf417', '~> 4.0.0'
+pod 'PPpdf417', '~> 4.0.1'
 ```
 
 - Install the dependencies in your project:
@@ -41,7 +41,7 @@ git clone git@github.com:PDF417/pdf417-ios.git
         
 - Copy MicroBlink.embeddedframework to your project folder.
 
-- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead "Create folder references" options.
+- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/01%20-%20Add%20Framework.jpg)
 
@@ -211,7 +211,7 @@ For next steps, you will either want to:
 1. Know more about [obtaining scanning results](https://github.com/PDF417/pdf417-ios/wiki/Obtaining-scanning-results) in general.
 
 2. Jump directly to using different recognizers:
-    - [Using PDF417 recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-PDF417-recognizer)
+    - [Using PDF417 recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
     - [Using USDL recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
     - [Using BarDecoder recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
     - [Using ZXing recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types

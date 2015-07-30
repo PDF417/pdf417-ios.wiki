@@ -93,9 +93,9 @@ When you know the exact type of the result, use it's properties and methods to c
 
 MicroBlink's scanning library allows many different Recognizers to be used in the scanning process. Here we provide a complete list, with a link to detailed guide.
 
-| Guide                                                                                      | RecognizerSettings             | RecognizerResult               |
-|:-------------------------------------------------------------------------------------------|:------------------------------:|:-------------------------------------------:|
-| [**Scanning PDF417 barcodes**](https://github.com/PDF417/pdf417-ios/wiki/Using-PDF417-recognizer)                      | PPPdf417RecognizerSettings     | PPPdf417RecognizerResult       |
-| [**Scanning and parsing US drivers licenses**](https://github.com/PDF417/pdf417-ios/wiki/Using-USDL-recognizer)        | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
-| [**Scanning Code 39 and Code 128 1D barcodes**](https://github.com/PDF417/pdf417-ios/wiki/Using-BarDecoder-recognizer) | PPBarDecoderRecognizerSettings | PPBarDecoderRecognizerResult   |
-| [**Scanning all other barcode types**](https://github.com/PDF417/pdf417-ios/wiki/Using-ZXing-recognizer)               | PPZXingRecognizerSettings      | PPZXingRecognizerResult        |
+| Guide                                                                                 | RecognizerSettings             | RecognizerResult               |
+|:--------------------------------------------------------------------------------------|:------------------------------:|:-------------------------------------------:|
+| [**Scanning PDF417 barcodes**](https://github.com/PDF417/pdf417-ios/wiki/Using-PDF417-recognizer)                             | PPPdf417RecognizerSettings     | PPPdf417RecognizerResult       |
+| [**Scanning and parsing US drivers licenses**](https://github.com/PDF417/pdf417-ios/wiki/Using-USDL-recognizer)               | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
+| [**Scanning Code 39 and Code 128 1D barcodes**](https://github.com/PDF417/pdf417-ios/wiki/Using-BarDecoder-recognizer)        | PPBarDecoderRecognizerSettings | PPBarDecoderRecognizerResult   |
+| [**Scanning all other barcode types**](https://github.com/PDF417/pdf417-ios/wiki/Using-ZXing-recognizer)                      | PPZXingRecognizerSettings      | PPZXingRecognizerResult        |

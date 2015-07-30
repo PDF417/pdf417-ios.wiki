@@ -1,6 +1,6 @@
-This guide will in short present you how to process UIImage objects with MicroBlink SDK, without starting the camera video capture. 
+This guide will in short present you how to process UIImage objects with PDF417.mobi SDK, without starting the camera video capture. 
 
-With this you can solve various use cases like:
+With this feature you can solve various use cases like:
 - recognizing text on images in Camera roll
 - taking full resolution photo and sending it to processing
 - scanning barcodes on images in e-mail
@@ -22,6 +22,7 @@ The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wi
 	
 To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
+```objective-c
 /**
  * Method allocates and initializes the Scanning coordinator object.
  * Coordinator is initialized with settings for scanning
@@ -48,10 +49,10 @@ To initiate the scanning process, first decide where in your app you want to add
     /** 2. Setup the license key */
 
     // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = @"NSYEKDI3-WTPO2BJA-TKEP25HH-HPOL5FBE-LKKWD3IF-MCIAMBQG-AYDAMBQG-AYDFOVDJ";
+    settings.licenseSettings.licenseKey = @"Enter license key here";
 
 
-    /**
+    /** 
      * 3. Set up what is being scanned. See detailed guides for specific use cases.
      * Here's an example for initializing PDF417 scanning
      */
@@ -70,12 +71,11 @@ To initiate the scanning process, first decide where in your app you want to add
     [settings.scanSettings addRecognizerSettings:zxingRecognizerSettings];
 
     /** 4. Initialize the Scanning Coordinator object */
-
-    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
     
+    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
+
     return coordinator;
 }
-
 - (IBAction)takePhoto:(id)sender {
     NSLog(@"Take photo!");
 
@@ -108,16 +108,12 @@ To initiate the scanning process, first decide where in your app you want to add
     cameraUI.allowsEditing = NO;
 
     // Shows default camera control overlay over camera preview.
-    // TODO: set this to NO and provide custom overlay
     cameraUI.showsCameraControls = YES;
 
     // set delegate
     cameraUI.delegate = self;
 
     // Show view
-    // in iOS7 (as of DP6) this shows a bugged status bar (see https://devforums.apple.com/message/861462#861462)
-    // TODO: iOS 6 should be tested
-    // iOS5 works OK, just like Facebook app
     [self presentViewController:cameraUI animated:YES completion:nil];
 }
 
@@ -143,7 +139,6 @@ To initiate the scanning process, first decide where in your app you want to add
 ### 4. Registering for scanning events
 
 The same as in ["Getting Started" guide](https://github.com/PDF417/pdf417-ios/wiki/Getting-started).
-
 
 ### Conclusion
 

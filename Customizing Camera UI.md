@@ -1,10 +1,10 @@
-This documents describes how to implement Custom UI for scanning screen.
+This documents describes how to customize the UI of the camera screen.
 
-Note: PhotoPay comes with default camera UI which is specifically implemented and tweaked for the best user experience, as well as for best scanning results. Think carefully before deciding to implement Custom UI, consult this documentation to get the idea which features are supported, and contact PhotoPay team for any questions.
+Note: PDF417.mobi SDK comes with default camera UI which is specifically implemented and tweaked for the best user experience, as well as for best scanning results. Think carefully before deciding to implement Custom UI, consult this documentation to get the idea which features are supported, and [contact MicroBlink support](http://help.microblink.com) for any questions.
 
 ## Custom user interface
 
-Overlay View Controller is an abstract class for all overlay views placed on top PhotoPay's Camera View Controller.
+Overlay View Controller is an abstract class for all overlay views placed on top MicroBlink's Camera View Controller.
 
 It's responsibility is to provide meaningful and useful interface for the user to interact with.
  
@@ -14,15 +14,15 @@ Typical actions which need to be allowed to the user are:
 - a way to cancel the scanining, typically with a "cancel" or "back" button
 - a way to power on and off the light (i.e. "torch") button
  
-PhotoPay always provides it's own default implementation of the Overlay View Controller for every specific use. Your implementation should closely mimic the default implementation as it's the result of thorough testing with end users. Also, it closely matches the underlying scanning technology. 
+PDF417.mobi SDK always provides it's own default implementation of the Overlay View Controller for every specific use. Your implementation should closely mimic the default implementation as it's the result of thorough testing with end users. Also, it closely matches the underlying scanning technology. 
 
 For example, the scanning technology usually gives results very fast after the user places the device's camera in the expected way above the scanned object. This means a progress bar for the scan is not particularly useful to the user. The majority of time the user spends on positioning the device's camera correctly. That's just an example which demonstrates careful decision making behind default camera overlay view.
 
-PhotoPay demo project in your development package contain `PPCameraOverlayViewController` class, an example of custom overlay view implementation.
+Sample apps in the development package contain `PPCameraOverlayViewController` class, an example of custom overlay view implementation.
 
 ### 1. Initialization
  
-To use your custom overlay with PhotoPay's camera view, you must first subclass PPOverlayViewController and implement the overlay behaviour (as described in this document). To present your overlay, you need to and specify it when initializing CameraViewController.
+To use your custom overlay with MicroBlink's camera view, you must first subclass PPOverlayViewController and implement the overlay behaviour (as described in this document). To present your overlay, you need to and specify it when initializing CameraViewController.
 
 This example places `PPCameraOverlayViewController` overlay on top of the camera screen.
  
@@ -56,7 +56,7 @@ Also, each instance of PPOverlayViewController and it's subclasses has access to
 ```objective-c
 
 /** 
- Overlay View's delegate object. Responsible for sending messages to PhotoPay's 
+ Overlay View's delegate object. Responsible for sending messages to MicroBlink's 
  Camera View Controller
  */
 @property (nonatomic, assign) id<PPOverlayContainerViewController> containerViewController;
@@ -114,7 +114,7 @@ PPCameraOverlayViewController gets notified by CameraViewController on various s
 	didFinishRecognitionWithResult:(id)result;
 	```
 
-8. Camera view controller ended the recognition cycle with a list of results. The scanning results can be considered as valid, meaning it can be presented to the user for inspection. Also, note that the actual result will be passed to your PPPhotoPayDelegate object.
+8. Camera view controller ended the recognition cycle with a list of results. The scanning results can be considered as valid, meaning it can be presented to the user for inspection. Also, note that the actual result will be passed to your `PPScanDelegate` object.
 
 	```objective-c
 	- (void)cameraViewController:(id<PPScanningViewController>)cameraViewController
