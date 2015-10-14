@@ -38,17 +38,23 @@ open <YourProjectName>.xcworkspace
 ```shell
 git clone git@github.com:PDF417/pdf417-ios.git
 ```
-        
 - Copy MicroBlink.embeddedframework to your project folder.
 
 - In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/01%20-%20Add%20Framework.jpg)
 
+- In your target build settings, make sure "Framework search paths" settings includes MicroBlink.embeddedframework folder. Ideally, you should use a relative path.
+
+![Setting framework search path](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/FrameworkSearchPath.jpg)
+
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
-	- libc++.dylib
-	- libiconv.dylib
+	- libc++.tbd
+	- libiconv.tbd
+	- AVFoundation.framework
+	- AudioToolbox.framework
+	- CoreMedia.framework
 
 ![Adding Apple frameworks to your project](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/02%20-%20Add%20Libraries.jpg)
 	
