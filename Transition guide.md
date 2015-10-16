@@ -2,7 +2,7 @@
 
 - If you're using Xcode 7, replace all .dylib libraries with .tbt libraries
 
-- In USDL keys
+- In USDL keys:
 
     - `kPPAamvaVersionNumber` key was renamed to `kPPStandardVersionNumber`
     - `kPPDocumentType` was added to distinguish between AAMVA, compact and magnetic PDF417 standards.
