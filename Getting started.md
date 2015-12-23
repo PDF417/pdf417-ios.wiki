@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '6.0'
-pod 'PPpdf417', '~> 4.2.1'
+pod 'PPpdf417', '~> 4.2.2'
 ```
 
 - Install the dependencies in your project:
@@ -55,6 +55,8 @@ git clone git@github.com:PDF417/pdf417-ios.git
 	- AVFoundation.framework
 	- AudioToolbox.framework
 	- CoreMedia.framework
+	- AssetsLibrary.framework
+	- Accelerate.framework
 
 ![Adding Apple frameworks to your project](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/02%20-%20Add%20Libraries.jpg)
 	
