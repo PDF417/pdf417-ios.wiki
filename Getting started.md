@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPpdf417', '~> 4.3.0'
+pod 'PPpdf417', '~> 5.0.0'
 ```
 
 - Install the dependencies in your project:
@@ -76,16 +76,17 @@ To initiate the scanning process, first decide where in your app you want to add
 /**
  * Method allocates and initializes the Scanning coordinator object.
  * Coordinator is initialized with settings for scanning
+ * Modify this method to include only those recognizer settings you need. This will give you optimal performance
  *
  *  @param error Error object, if scanning isn't supported
  *
  *  @return initialized coordinator
  */
-- (PPCoordinator *)coordinatorWithError:(NSError**)error {
+- (PPCameraCoordinator *)coordinatorWithError:(NSError**)error {
 
     /** 0. Check if scanning is supported */
 
-    if ([PPCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
+    if ([PPCameraCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
         return nil;
     }
 
@@ -160,7 +161,7 @@ To initiate the scanning process, first decide where in your app you want to add
     }
 
     /** Allocate and present the scanning view controller */
-    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
+    UIViewController<PPScanningViewController>* scanningViewController = UIViewController<PPScanningViewController>* scanningViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self coordinator:coordinator error:nil];
 
     /** You can use other presentation methods as well */
     [self presentViewController:scanningViewController animated:YES completion:nil];
@@ -188,7 +189,7 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
 }
 
 - (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
-              didOutputResults:(NSArray *)results {
+              didOutputResults:(NSArray<PPRecognizerResult*> *)results {
 
     // Here you process scanning results. Scanning results are given in the array of PPRecognizerResult objects.
 
@@ -235,12 +236,6 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
 
                 title = @"PDF417";
                 message = [pdf417Result stringUsingGuessedEncoding];
-            }
-            if ([result isKindOfClass:[PPBarDecoderRecognizerResult class]]) {
-                PPBarDecoderRecognizerResult *barDecoderResult = (PPBarDecoderRecognizerResult *)result;
-
-                title = @"BarDecoder";
-                message = [barDecoderResult stringUsingGuessedEncoding];
             }
         };
     }
