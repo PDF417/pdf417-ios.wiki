@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPpdf417', '~> 5.0.0'
+pod 'PPpdf417', '~> 5.0.1'
 ```
 
 - Install the dependencies in your project:
@@ -38,9 +38,9 @@ open <YourProjectName>.xcworkspace
 ```shell
 git clone git@github.com:PDF417/pdf417-ios.git
 ```
-- Copy MicroBlink.embeddedframework to your project folder.
+- Copy MicroBlink.framework and MicroBlink.bundle to your project folder.
 
-- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
+- In your Xcode project, open the Project navigator. Drag the MicroBlink.framework and MicroBlink.bundle files to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/01%20-%20Add%20Framework.jpg)
 
