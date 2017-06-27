@@ -7,6 +7,7 @@
         - [Keys for accessing USDL data](https://github.com/PDF417/pdf417-ios/wiki/USDL-Keys)
     - [Using BarDecoder Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-BarDecoder-recognizer)
     - [Using ZXing Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-ZXing-recognizer)
+    - [Using Barcode Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-Barcode-recognizer)
 - [Using Direct Processing API](https://github.com/PDF417/pdf417-ios/wiki/Direct-processing-API)
 - [Customizing Camera UI](https://github.com/PDF417/pdf417-ios/wiki/Customizing-Camera-UI)
 - [Upgrading from older versions](https://github.com/PDF417/pdf417-ios/wiki/Transition-guide)
