@@ -15,8 +15,8 @@ The source code of the sample app can be used as the reference during the integr
 - Copy and paste the following lines into the TextEdit window:  
 
 ```ruby
-platform :ios, '7.0'
-pod 'PPpdf417', '~> 5.0.5'
+platform :ios, '8.0'
+pod 'PPpdf417', '~> 5.1.0'
 ```
 
 - Install the dependencies in your project:
@@ -42,15 +42,16 @@ git clone git@github.com:PDF417/pdf417-ios.git
 
 - In your Xcode project, open the Project navigator. Drag the MicroBlink.framework and MicroBlink.bundle files to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
-![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/01%20-%20Add%20Framework.jpg)
+![Adding MicroBlink.framework to your project](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/01%20-%20Add%20Framework.jpg)
 
-- In your target build settings, make sure "Framework search paths" setting includes MicroBlink.embeddedframework folder. Ideally, you should use a relative path.
+- Since Microblink.framework is a dynamic framework, you also need to add it to embedded binaries section in General settings of your target.
 
-![Setting framework search path](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/FrameworkSearchPath.jpg)
+![Adding MicroBlink.framework to embedded binaries](https://raw.githubusercontent.com/wiki/pdf417/pdf417-ios/Images/03%20-%20Embed%20Binaries.png)
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
-	
-	- libc++.tbd
+
+    - libc++.tbd
+    - libz.tbd
 	- libiconv.tbd
 	- AVFoundation.framework
 	- AudioToolbox.framework
@@ -100,7 +101,7 @@ To initiate the scanning process, first decide where in your app you want to add
     /** 2. Setup the license key */
 
     // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = @"YXH25YNJ-CV7SNCDH-JWBG7IUV-6E5UYDUG-GQYAGQ2Z-EDEPPGKJ-O5KAQRDA-ID2NNNJI";
+    settings.licenseSettings.licenseKey = @"<your license key here>";
 
 
     /** 
@@ -114,12 +115,12 @@ To initiate the scanning process, first decide where in your app you want to add
     // Add PDF417 Recognizer setting to a list of used recognizer settings
     [settings.scanSettings addRecognizerSettings:pdf417RecognizerSettings];
 
-    // To specify we want to perform recognition of other barcode formats, initialize the ZXing recognizer settings
-    PPZXingRecognizerSettings *zxingRecognizerSettings = [[PPZXingRecognizerSettings alloc] init];
-    zxingRecognizerSettings.scanQR = YES; // we use just QR code
+    // To specify we want to perform recognition of other barcode formats, initialize the Barcode recognizer settings
+    PPBarcodeRecognizerSettings *barcodeRecognizerSettings = [[PPBarcodeRecognizerSettings alloc] init];
+    barcodeRecognizerSettings.scanQR = YES; // we use just QR code
 
     // Add ZXingRecognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:zxingRecognizerSettings];
+    [settings.scanSettings addRecognizerSettings:barcodeRecognizerSettings];
 
     // To specify we want to scan USDLs, initialize USDL rcognizer settings
     PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
@@ -225,11 +226,11 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
 
     if (!usdlFound) {
         for (PPRecognizerResult* result in results) {
-            if ([result isKindOfClass:[PPZXingRecognizerResult class]]) {
-                PPZXingRecognizerResult *zxingResult = (PPZXingRecognizerResult *)result;
+            if ([result isKindOfClass:[PPBarcodeRecognizerResult class]]) {
+                PPBarcodeRecognizerResult *barcodeResult = (PPBarcodeRecognizerResult *)result;
 
                 title = @"QR code";
-                message = [zxingResult stringUsingGuessedEncoding];
+                message = [barcodeResult stringUsingGuessedEncoding];
             }
             if ([result isKindOfClass:[PPPdf417RecognizerResult class]]) {
                 PPPdf417RecognizerResult *pdf417Result = (PPPdf417RecognizerResult *)result;
